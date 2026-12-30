@@ -20,7 +20,7 @@ pipeline {
         }
         stage('lancer le test'){
             steps{
-                echo "npx playwright test"
+                sh "npx playwright test"
             }
         }
     }
