@@ -7,7 +7,7 @@ pipeline {
     }
     parameters {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez vous lancer avec  ou sans tag ?')
-        choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@tnr'], description: 'Choisi un tag')
+        choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@TNR'], description: 'Choisi un tag')
     }
 
     stages {
