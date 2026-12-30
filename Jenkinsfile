@@ -28,9 +28,9 @@ pipeline {
                 script{
                     if(params.ISTAG==true){
                         //npx playwright test --grep "@invalid"
-                        echo "npx playwright test --grep '${params.TAGS}'"
+                        sh "npx playwright test --grep '${params.TAGS}'"
                     }else {
-                        echo 'npx playwright test'
+                        sh 'npx playwright test'
                     }
                 }
             }
