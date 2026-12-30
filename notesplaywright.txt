@@ -1,0 +1,70 @@
+# Vérifier la version de Node.js
+node -v
+
+# Vérifier la version de npm
+npm -v
+
+# Créer un nouveau projet Playwright
+npm init playwright@latest
+
+# Installer les navigateurs nécessaires à Playwright
+npx playwright install
+
+# Exécuter tous les tests du projet
+npx playwright test
+
+# Afficher le rapport HTML de Playwright
+npx playwright show-report
+
+/////// Executions des tests 
+# Exécuter tous les tests
+npx playwright test
+
+# Exécuter un seul fichier de test
+npx playwright test login.spec.ts
+
+# Exécuter les tests d'un dossier
+npx playwright test tests/
+
+# Exécuter les tests dans un navigateur précis
+npx playwright test --project=chromium
+
+# Exécuter les tests dans Firefox
+npx playwright test --project=firefox
+
+# Exécuter les tests dans WebKit (Safari)
+npx playwright test --project=webkit
+
+# Afficher le rapport HTML après l'exécution
+npx playwright show-report
+
+//rapport 
+# Exécuter les tests
+npx playwright test
+
+# Ouvrir le rapport HTML
+npx playwright show-report
+
+# Générer le rapport HTML
+npx playwright test --reporter=html
+
+//Allure : installation et génération des rapports
+# Installer le reporter Allure pour Playwright
+npm install -D allure-playwright
+
+# Installer Allure Commandline
+npm install -D allure-commandline
+
+# Exécuter les tests pour générer les résultats Allure
+npx playwright test
+
+# Générer le rapport Allure en supprimant l'ancien
+npx allure generate ./allure-results --clean
+npx allure generate allure-results --clean -o allure-report
+
+# Ouvrir le rapport Allure
+npx allure open ./allure-report
+npx allure open allure-report
+
+# Générer et ouvrir directement le rapport
+npx allure generate ./allure-results --clean && npx allure open ./allure-report
