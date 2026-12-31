@@ -18,7 +18,7 @@ pipeline {
         cron('* * * * *')
         // vérifie GitHub toutes les 5 min
         // et lance le job s'il y a du nouveau
-        pollSCM('H/5 * * * *')
+        //pollSCM('H/5 * * * *')
     }
 
     stages {
