@@ -10,7 +10,7 @@ pipeline {
         booleanParam(name: 'ISTAG', defaultValue: true, description: 'Voulez-vous lancer avec un tag ?')
         choice(name: 'TAGS', choices: ['@invalid', '@smoke', '@TNR'], description: 'Choisir le tag')
         booleanParam(name: 'ISBROWSER', defaultValue: true, description: 'Voulez-vous choisir un navigateur ?')
-        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'], description: 'Choisir le navigateur')
+        choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit','Mobile Chrome'], description: 'Choisir le navigateur')
     }
 
     stages {
@@ -29,12 +29,12 @@ pipeline {
         stage('Lancement de test') {
             steps {
                 script {
-                    if (params.ISTAG && params.ISBROWSER) {
-                        sh "npx playwright test --grep '${params.TAGS}' --project=${params.BROWSER}"
-                    } else if (params.ISTAG) {
+                    if (params.ISTAG==true && params.ISBROWSER==true) {
+                        sh "npx playwright test --grep '${params.TAGS}' --project='${params.BROWSER}'"
+                    } else if (params.ISTAG==true) {
                         sh "npx playwright test --grep '${params.TAGS}'"
-                    } else if (params.ISBROWSER) {
-                        sh "npx playwright test --project=${params.BROWSER}"
+                    } else if (params.ISBROWSER==true) {
+                        sh "npx playwright test --project='${params.BROWSER}'"
                     } else {
                         sh 'npx playwright test'
                     }
