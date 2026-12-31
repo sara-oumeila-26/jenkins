@@ -40,13 +40,13 @@ pipeline {
                     if (params.SMOKE==true){
                         sh 'npx playwright test --grep "@smoke"'
                     }
-                    else if (params.TNR==true){
+                    if (params.TNR==true){
                         sh'npx playwright test --grep "@tnr"'
                     }
-                    else if (params.INVALIDE==true){
+                   if (params.INVALIDE==true){
                         sh 'npx playwright test --grep "@invalide"'
                     }
-                    else {
+                     if (params.INVALIDE==false $$ params.TNR==false $$ params.INVALIDE==false ){
                         sh "npx playwright test"
                     }
                     
