@@ -13,13 +13,13 @@ pipeline {
         choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit','Mobile Chrome'], description: 'Choisir le navigateur')
     }
 
-    triggers {
-        // tests de nuit, du lundi au vendredi
-        cron('* * * * *')
-        // vérifie GitHub toutes les 5 min
-        // et lance le job s'il y a du nouveau
-        //pollSCM('H/5 * * * *')
-    }
+    // triggers {
+    //     // tests de nuit, du lundi au vendredi
+    //     cron('* * * * *')
+    //     // vérifie GitHub toutes les 5 min
+    //     // et lance le job s'il y a du nouveau
+    //     //pollSCM('H/5 * * * *')
+    // }
 
     stages {
         stage('Installation des dépendances') {
