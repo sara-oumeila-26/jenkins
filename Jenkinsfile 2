@@ -46,7 +46,7 @@ pipeline {
                    if (params.INVALIDE==true){
                         sh 'npx playwright test --grep "@invalide"'
                     }
-                     if (params.INVALIDE==false $$ params.TNR==false $$ params.INVALIDE==false ){
+                     if (params.INVALIDE==false && params.TNR==false && params.INVALIDE==false ){
                         sh "npx playwright test"
                     }
                     
