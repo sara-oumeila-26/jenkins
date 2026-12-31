@@ -1,0 +1,58 @@
+pipeline {
+    agent {
+        docker {
+            image 'mcr.microsoft.com/playwright:v1.66.1-noble'
+            args '-u root --entrypoint='
+        }
+    }
+
+    parameters {
+        booleanParam(name: 'SMOKE', defaultValue: false, description: 'Voulez-vous lancer les tests SMOKE ?')
+        booleanParam(name: 'TNR', defaultValue: false, description: 'Voulez-vous lancer les tests TNR ?')
+        booleanParam(name: 'INVALIDE', defaultValue: false, description: 'Voulez-vous lancer les tests INVALIDE ?')
+      
+    }
+
+    // triggers {
+    //     // tests de nuit, du lundi au vendredi
+    //     cron('* * * * *')
+    //     // vérifie GitHub toutes les 5 min
+    //     // et lance le job s'il y a du nouveau
+    //     //pollSCM('H/5 * * * *')
+    // }
+
+    stages {
+        stage('Installation des dépendances') {
+            steps {
+                sh "npm install"
+            }
+        }
+
+        stage('Vérifier les dépendances') {
+            steps {
+                sh "npx playwright --version"
+            }
+        }
+
+        stage('Lancement de test') {
+            steps {
+                script {
+                    if (params.SMOKE==true){
+                        sh 'npx playwright test --grep "@smoke"'
+                    }
+                    else if (params.TNR==true){
+                        sh'npx playwright test --grep "@tnr"'
+                    }
+                    else if (params.INVALIDE==true){
+                        sh 'npx playwright test --grep "@invalide"'
+                    }
+                    else {
+                        sh 'npx playwright  test'
+                    }
+                    
+                }
+            }
+        }
+    }
+}
+
